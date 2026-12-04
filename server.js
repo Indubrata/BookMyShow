@@ -36,7 +36,7 @@ function codeHash(id,code){return createHmac('sha256',process.env.OTP_SECRET).up
 async function sendCode(email,code){
  if(!process.env.RESEND_API_KEY||!process.env.RESEND_FROM||!process.env.OTP_SECRET)fail('Email verification is not configured. Please try again later.',503);
  let response;
- try{response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.RESEND_FROM,to:[email],subject:'Your BookMyShow verification code',text:'Your verification code is '+code+'. It expires in 10 minutes.'})})}catch{fail('Could not send the verification email. Please try again.',503)}
+ try{response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:process.env.RESEND_FROM,to:[email],subject:'Your BookShows verification code',text:'Your verification code is '+code+'. It expires in 10 minutes.'})})}catch{fail('Could not send the verification email. Please try again.',503)}
  if(!response.ok){
    const error=await response.json().catch(()=>({}));
    console.error('Resend delivery failed',response.status,error.name);

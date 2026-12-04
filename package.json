@@ -1,1 +1,1 @@
-{"name":"bookmyshow-india","private":true,"scripts":{"start":"node server.js","dev":"node server.js"},"engines":{"node":">=22.13"}}
+{"name":"bookshows-india","private":true,"scripts":{"start":"node server.js","dev":"node server.js"},"engines":{"node":">=22.13"}}
